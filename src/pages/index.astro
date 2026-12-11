@@ -1,12 +1,13 @@
 ---
 import '../styles/global.css';
-import { Image } from 'astro:assets';
+import { Image, Font } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import Logo from '../components/Logo.astro';
 import MuscleMap from '../components/MuscleMap.astro';
 import AbilityIcon from '../components/AbilityIcon.astro';
 import TechIcon from '../components/TechIcon.astro';
-import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } from '../data';
+import { abilities, linkedin, matches, buildSteps, inventory, backpack, quests, shelf } from '../data';
+const ult = abilities.findIndex(a => a.kind === 'Ultimate');
 ---
 <html lang="en">
 <head>
@@ -16,9 +17,9 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
   <meta name="description" content="Senior full-stack engineer in Buenos Aires. 8 years of TypeScript: React on the front, NestJS, GraphQL and SQL behind it. Remote for US teams.">
   <meta name="theme-color" content="#0f0d16">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <Font cssVariable="--font-cond" preload />
+  <Font cssVariable="--font-body" />
+  <Font cssVariable="--font-mono" />
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +44,7 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
         <div><dt>Timezone</dt><dd>GMT-3 <span>US overlap</span></dd></div>
       </dl>
       <div class="build-links">
-        <a class="btn primary" href="https://www.linkedin.com/in/jaseb-meza">Message me on LinkedIn</a>
+        <a class="btn primary" href={linkedin}>Message me on LinkedIn</a>
         <a class="btn" href="#build">See my build</a>
       </div>
     </div>
@@ -65,8 +66,8 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
   <div class="tabs" data-tabs>
     <div class="ability-bar" role="tablist" aria-label="Abilities">
       {abilities.map((a, i) => (
-        <button type="button" role="tab" id={`ab-tab-${i}`} aria-controls={`ab-${i}`} aria-selected={String(i === 4)} tabindex={i === 4 ? 0 : -1}
-          class:list={['ab-tile', { innate: a.kind === 'Innate', ult: a.kind === 'Ultimate' }]} style={`--h:${[265, 225, 190, 150, 40][i]}`}>
+        <button type="button" role="tab" id={`ab-tab-${i}`} aria-controls={`ab-${i}`} aria-selected={String(i === ult)} tabindex={i === ult ? 0 : -1}
+          class:list={['ab-tile', { innate: a.kind === 'Innate', ult: a.kind === 'Ultimate' }]} style={`--h:${a.hue}`}>
           <span class="ab-art"><AbilityIcon name={a.icon} /></span>
           <span class="ab-key">{a.key}</span>
           <span class="ab-name">{a.name}</span>
@@ -74,7 +75,7 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
       ))}
     </div>
     {abilities.map((a, i) => (
-      <div role="tabpanel" id={`ab-${i}`} aria-labelledby={`ab-tab-${i}`} class="ab-panel" hidden={i !== 4} style={`--h:${[265, 225, 190, 150, 40][i]}`}>
+      <div role="tabpanel" id={`ab-${i}`} aria-labelledby={`ab-tab-${i}`} class="ab-panel" hidden={i !== ult} style={`--h:${a.hue}`}>
         <span class="ab-art big"><AbilityIcon name={a.icon} /></span>
         <div class="ab-body">
           <h3>{a.name}</h3>
@@ -170,7 +171,7 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
         <div class="saga" role="group" aria-label={`${set.saga}, ${set.author}`}>
           {set.books.map((b, bi) => (
             <button type="button" class="book" aria-pressed="false"
-              style={`--i:${si * 3 + bi};--h:${set.hue};--l:${20 + (bi % 3) * 4}%;--bh:${Math.max(230 + ((bi * 37 + si * 23) % 60), b.title.length * 8 + 70)}px`}
+              style={`--i:${shelf.slice(0, si).reduce((n, s) => n + s.books.length, 0) + bi};--h:${set.hue};--l:${20 + (bi % 3) * 4}%;--bh:${Math.max(230 + ((bi * 37 + si * 23) % 60), b.title.length * 8 + 70)}px`}
               data-title={b.title} data-meta={set.books.length > 1 ? `${set.saga} · book ${bi + 1} of ${set.books.length}` : set.author} data-note={b.note}>
               <span>{b.title}</span><small>{set.books.length > 1 ? bi + 1 : ''}</small>
             </button>
@@ -190,7 +191,7 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
   <h2>Queue Up</h2>
   <p>Looking for my next team. Remote, with US hours overlap. I usually reply within a day.</p>
   <div class="build-links">
-    <a class="btn primary" href="https://www.linkedin.com/in/jaseb-meza">Message me on LinkedIn</a>
+    <a class="btn primary" href={linkedin}>Message me on LinkedIn</a>
     <a class="btn" href="https://github.com/hawkbt">GitHub</a>
   </div>
 </div></section>
@@ -225,9 +226,11 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
   const books = [...document.querySelectorAll<HTMLButtonElement>('.book')];
 
   // Books slide onto the shelf once it scrolls into view.
-  new IntersectionObserver(([e], io) => {
-    if (e.isIntersecting) { shelfEl.classList.add('in'); io.disconnect(); }
-  }, { threshold: 0.3 }).observe(shelfEl);
+  const io = new IntersectionObserver(([e], io) => {
+    if (e.isIntersecting) { shelfEl.classList.add('in'); io.disconnect(); setTimeout(() => shelfEl.classList.add('done'), 1200); }
+  }, { threshold: 0.3 });
+  shelfEl.classList.add('armed'); // books only start hidden when this script runs
+  io.observe(shelfEl);
 
   const show = (b: HTMLButtonElement) => {
     meta.textContent = b.dataset.meta!; title.textContent = b.dataset.title!; text.textContent = b.dataset.note!;

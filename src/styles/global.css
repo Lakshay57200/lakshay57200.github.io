@@ -6,13 +6,13 @@
   --gold: #e0b96e; --arcane: #86abff; --violet: #8b6fd6; --radiant: #9dcc55; --dire: #ff7a66;
   /* D&D item rarity */
   --common: #c3bdd0; --uncommon: #6fdc64; --rare: #6aa6ff; --very-rare: #c07bff; --legendary: #f4a948;
-  --cond: "Barlow Condensed", sans-serif; --mono: "JetBrains Mono", monospace;
+  --cond: var(--font-cond); --mono: var(--font-mono);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { background: var(--night); color: var(--text); font: 17px/1.6 "Barlow", sans-serif; }
+body { background: var(--night); color: var(--text); font: 17px/1.6 var(--font-body); }
 /* Film grain so the dark never reads as flat fill */
 body::before { content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .07;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
@@ -70,7 +70,7 @@ section { padding: 128px 0; position: relative; }
 .sheet div:last-child { border-right: 0; }
 .sheet dt { font: 600 12px var(--cond); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .sheet dd { font: 800 26px/1.2 var(--cond); text-transform: uppercase; }
-.sheet dd span { font: 500 13px "Barlow", sans-serif; text-transform: none; color: var(--muted); margin-left: 4px; }
+.sheet dd span { font: 500 13px var(--font-body); text-transform: none; color: var(--muted); margin-left: 4px; }
 .portrait { position: relative; aspect-ratio: 1; max-width: 460px; width: 100%; justify-self: center; display: grid; place-items: center; }
 .portrait img { width: 86%; height: auto; border-radius: 50%; position: relative; box-shadow: 0 30px 60px -20px #000c; }
 .runes { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--arcane); stroke-width: .6; opacity: .45;
@@ -204,8 +204,8 @@ section { padding: 128px 0; position: relative; }
   transition: translate .5s var(--ease-out), rotate .5s var(--ease-out), opacity .4s ease, filter .2s ease; }
 .book span { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 13px var(--cond); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 .book small { font: 600 11px var(--mono); color: #f3ecdcb0; }
-.shelf:not(.in) .book { translate: 0 -40px; opacity: 0; }
-.shelf.in .book { transition-delay: calc(var(--i) * 45ms); }
+.shelf.armed:not(.in) .book { translate: 0 -40px; opacity: 0; }
+.shelf.in:not(.done) .book { transition-delay: calc(var(--i) * 45ms); }
 .shelf.in .book:is(:hover, :focus-visible, [aria-pressed="true"]) { transition-delay: 0ms; }
 @media (hover: hover) { .book:hover { translate: 0 -16px; rotate: -3deg; filter: brightness(1.15); } }
 .book:focus-visible { outline-color: var(--gold); translate: 0 -16px; }
@@ -264,6 +264,6 @@ footer { text-align: center; padding: 36px; color: var(--muted); font-size: 13px
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
-  .shelf:not(.in) .book { translate: none; opacity: 1; }
+  .shelf.armed:not(.in) .book { translate: none; opacity: 1; }
   html { scroll-behavior: auto; }
 }

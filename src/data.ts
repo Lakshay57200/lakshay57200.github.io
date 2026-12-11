@@ -1,20 +1,23 @@
 // Everything you'll want to edit lives here.
 
-// Dota-style: an innate plus Q/W/E/R. icon names map to the drawings in AbilityIcon.astro.
+export const linkedin = 'https://www.linkedin.com/in/jaseb-meza';
+
+// Dota-style: an innate plus Q/W/E/R. icon names map to the drawings in AbilityIcon.astro; hue tints the tile.
+// The Ultimate's panel is open by default.
 export const abilities = [
-  { key: 'Innate', kind: 'Innate', icon: 'globe', name: 'Remote Native',
+  { key: 'Innate', kind: 'Innate', icon: 'globe', hue: 265, name: 'Remote Native',
     text: 'Remote for US companies since 2018, from Buenos Aires, with 4+ hours of overlap with US time zones.',
     played: 'Every team since 2018', stack: 'Async docs · Jira · Linear' },
-  { key: 'Q', kind: 'Passive', icon: 'layers', name: 'Design Systems',
+  { key: 'Q', kind: 'Passive', icon: 'layers', hue: 225, name: 'Design Systems',
     text: "Kept SUBSCRIBE's fully custom component library running: navbar, sidebar, side panels, menus, buttons, typography, tooltips. Set the React and TypeScript conventions the team followed.",
     played: 'SUBSCRIBE · Grid Dynamics', stack: 'React · TypeScript · Figma' },
-  { key: 'W', kind: 'Active', icon: 'chart', name: 'Data Dashboards',
+  { key: 'W', kind: 'Active', icon: 'chart', hue: 190, name: 'Data Dashboards',
     text: "Built Settletop's security dashboards: each scanned repository gets 4 sections and about 10 tabs of charts on vulnerabilities, builds and packages. Rebuilt SUBSCRIBE's main data table.",
     played: 'White Prompt · SUBSCRIBE', stack: 'React · GraphQL · charts' },
-  { key: 'E', kind: 'Active', icon: 'server', name: 'Full-Stack Builds',
+  { key: 'E', kind: 'Active', icon: 'server', hue: 150, name: 'Full-Stack Builds',
     text: 'Wrote the NestJS, GraphQL and SQL backend behind those dashboards, and built 4 pharmacy apps from scratch with patient and prescription data: a storefront, a provider system, a patient portal and internal CRMs.',
     played: 'White Prompt', stack: 'NestJS · GraphQL · PostgreSQL · React' },
-  { key: 'R', kind: 'Ultimate', icon: 'rune', name: 'Full Rebrand',
+  { key: 'R', kind: 'Ultimate', icon: 'rune', hue: 40, name: 'Full Rebrand',
     text: "Rebuilding a big tech client's ads platform: campaign creation, ad groups and the creative library. I own each flow from the views to the API integration and error handling. Also built the docs app their whole engineering org uses.",
     played: 'Grid Dynamics', stack: 'React · TypeScript · Docusaurus · Python' },
 ];
@@ -38,7 +41,7 @@ export const buildSteps = [
 // D&D magic-item rarity: common · uncommon · rare · very rare · legendary.
 // icon is a Simple Icons export name (simple-icons package).
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'very rare' | 'legendary';
-export type Item = { name: string; icon: string; rarity: Rarity; text: string };
+export type Item = { name: string; icon: keyof typeof import('simple-icons'); rarity: Rarity; text: string };
 export const inventory: Item[] = [
   { name: 'React', icon: 'siReact', rarity: 'legendary', text: '8 years, every job since 2017: design systems, dashboards, patient portals, and now an ads platform.' },
   { name: 'TypeScript', icon: 'siTypescript', rarity: 'legendary', text: 'Front and back. Set the React and TypeScript conventions the team followed at SUBSCRIBE.' },
