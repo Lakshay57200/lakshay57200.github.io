@@ -26,7 +26,7 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
 <nav><div class="wrap">
   <Logo />
   <div class="links">
-    <a href="#abilities">Abilities</a><a href="#matches">Match history</a><a href="#build">Featured build</a><a href="#loot">Loot</a><a href="#quests">Side quests</a>
+    <a href="#abilities">Abilities</a><a href="#matches">Match history</a><a href="#build">Featured build</a><a href="#loot">Loot</a><a href="#quests">Side quests</a><a href="#library">Library</a>
   </div>
   <a class="nav-cta" href="#queue">Contact</a>
 </div></nav>
@@ -42,6 +42,10 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
         <div><dt>Class</dt><dd>Wizard <span>full-stack</span></dd></div>
         <div><dt>Timezone</dt><dd>GMT-3 <span>US overlap</span></dd></div>
       </dl>
+      <div class="build-links">
+        <a class="btn primary" href="https://www.linkedin.com/in/jaseb-meza">Message me on LinkedIn</a>
+        <a class="btn" href="#build">See my build</a>
+      </div>
     </div>
     <div class="portrait">
       <svg class="runes" viewBox="0 0 200 200" aria-hidden="true">
@@ -61,26 +65,26 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
   <div class="tabs" data-tabs>
     <div class="ability-bar" role="tablist" aria-label="Abilities">
       {abilities.map((a, i) => (
-        <button type="button" role="tab" id={`ab-tab-${i}`} aria-controls={`ab-${i}`} aria-selected={String(i === 1)} tabindex={i === 1 ? 0 : -1}
+        <button type="button" role="tab" id={`ab-tab-${i}`} aria-controls={`ab-${i}`} aria-selected={String(i === 4)} tabindex={i === 4 ? 0 : -1}
           class:list={['ab-tile', { innate: a.kind === 'Innate', ult: a.kind === 'Ultimate' }]} style={`--h:${[265, 225, 190, 150, 40][i]}`}>
           <span class="ab-art"><AbilityIcon name={a.icon} /></span>
           <span class="ab-key">{a.key}</span>
-          <span class="sr-only">{a.name}</span>
+          <span class="ab-name">{a.name}</span>
         </button>
       ))}
     </div>
     {abilities.map((a, i) => (
-      <div role="tabpanel" id={`ab-${i}`} aria-labelledby={`ab-tab-${i}`} class="ab-panel" hidden={i !== 1} style={`--h:${[265, 225, 190, 150, 40][i]}`}>
+      <div role="tabpanel" id={`ab-${i}`} aria-labelledby={`ab-tab-${i}`} class="ab-panel" hidden={i !== 4} style={`--h:${[265, 225, 190, 150, 40][i]}`}>
         <span class="ab-art big"><AbilityIcon name={a.icon} /></span>
-        <div>
+        <div class="ab-body">
           <h3>{a.name}</h3>
           <p class="ab-kind">{a.kind}{a.key.length === 1 && ` · ${a.key}`}</p>
           <p class="ab-text">{a.text}</p>
+        </div>
           <dl class="ab-stats">
             <div><dt>Played at</dt><dd>{a.played}</dd></div>
             <div><dt>Stack</dt><dd>{a.stack}</dd></div>
           </dl>
-        </div>
       </div>
     ))}
   </div>
@@ -229,6 +233,7 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
     meta.textContent = b.dataset.meta!; title.textContent = b.dataset.title!; text.textContent = b.dataset.note!;
     card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap'); // restart the fade
   };
+  shelfEl.addEventListener('mouseleave', () => { const picked = books.find(b => b.getAttribute('aria-pressed') === 'true'); if (picked) show(picked); });
   books.forEach(b => {
     b.addEventListener('mouseenter', () => show(b));
     b.addEventListener('focus', () => show(b));

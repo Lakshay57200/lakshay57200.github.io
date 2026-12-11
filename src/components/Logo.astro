@@ -19,7 +19,7 @@
   btn.addEventListener('click', () => {
     const n = 1 + Math.floor(Math.random() * 20);
     btn.classList.remove('rolling'); void btn.offsetWidth; btn.classList.add('rolling');
-    out.textContent = n === 20 ? 'Natural 20. Critical hit.' : n === 1 ? 'Natural 1. Ouch.' : `Rolled ${n}`;
+    out.textContent = n === 20 ? 'Nat 20. Crit!' : n === 1 ? 'Nat 1. Ouch.' : `Rolled ${n}`;
     out.dataset.crit = n === 20 ? 'hit' : n === 1 ? 'miss' : '';
   });
 </script>

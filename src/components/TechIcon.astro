@@ -1,7 +1,18 @@
 ---
-// A Simple Icons logo, drawn in currentColor so rarity sets its colour. Rendered at build time only.
+// A Simple Icons logo in its own brand colour, lifted toward white until it reads on the dark slots.
 import * as icons from 'simple-icons';
 interface Props { name: string }
-const icon = (icons as unknown as Record<string, { path: string }>)[Astro.props.name];
+const icon = (icons as unknown as Record<string, { path: string; hex: string }>)[Astro.props.name];
+
+const lum = (rgb: number[]) => {
+  const [r, g, b] = rgb.map(c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const bg = lum([0x1e, 0x1a, 0x2b]); // slot surface
+let rgb = icon.hex.match(/../g)!.map(h => parseInt(h, 16));
+// Near-black logos (Next.js, Angular) skip straight to near-white; others mix toward white until 3:1.
+if (lum(rgb) < 0.02) rgb = [236, 236, 240];
+for (let i = 0; i < 10 && (lum(rgb) + 0.05) / (bg + 0.05) < 3; i++) rgb = rgb.map(c => Math.round(c + (255 - c) * 0.15));
+const color = `rgb(${rgb.join(' ')})`;
 ---
-<svg viewBox="0 0 24 24" aria-hidden="true" class="tech"><path d={icon.path} /></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true" class="tech" style={`fill:${color}`}><path d={icon.path} /></svg>
