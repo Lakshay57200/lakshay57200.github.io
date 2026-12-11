@@ -1,0 +1,127 @@
+---
+import '../styles/global.css';
+import { roles, abilities, matches, buildSteps, inventory, backpack, quests, books } from '../data';
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaseb Meza · Frontend engineer</title>
+  <meta name="description" content="Software engineer in Buenos Aires. 8 years of React and TypeScript, remote for US teams.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&family=Barlow:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>HAWKBT</b>
+  <a href="#abilities">Abilities</a><a href="#matches">Match history</a><a href="#build">Featured build</a><a href="#offlane">Off-lane</a><a href="#queue">Queue up</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="attr"><i></i><span class="label">Frontend · Carry</span></div>
+      <h1>Jaseb<br>Meza</h1>
+      <div class="tagline">Ships interfaces that hold up in the late game</div>
+      <p class="bio">Software engineer in Buenos Aires. <strong>8 years of React and TypeScript</strong>, mostly remote for US teams: design systems, data dashboards, patient portals, and right now <strong>a full rebrand of an ads platform</strong> for a big tech client.</p>
+      <div class="meta">
+        <div><div class="label">Complexity</div><div class="diamonds"><span class="on"></span><span class="on"></span><span></span></div></div>
+        <div><div class="label">Timezone</div><div class="mono" style="margin-top:6px">GMT-3 · US overlap</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="portrait todo"><div><div class="label">Your portrait</div><p style="margin-top:8px;font-size:14px">a real photo, cut out,<br>dramatic side light</p></div></div>
+      <div class="roles" style="margin-top:28px">
+        {roles.map(r => <div class="role"><span class="label">{r.name}</span><div class="bar"><i style={`--v:${r.value}%`}></i></div></div>)}
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="abilities"><div class="wrap">
+  <h2>Abilities</h2><div class="rule"></div>
+  <div class="abilities">
+    {abilities.map(a => (
+      <div class:list={['ability', { ult: a.kind === 'Ultimate' }]}>
+        <span class="key">{a.key}</span><span class="label">{a.kind}</span><h3>{a.name}</h3><p>{a.text}</p>
+      </div>
+    ))}
+  </div>
+</div></section>
+
+<section id="matches" style="background:#0e1013"><div class="wrap">
+  <h2>Match History</h2><div class="rule"></div>
+  <div class="matches">
+    {matches.map(m => (
+      <div class:list={['match', { live: m.result === 'LIVE' }]} style={m.result === 'FIRST BLOOD' ? '--rc:var(--muted)' : undefined}>
+        <span class="res">{m.result}</span>
+        <div><h3>{m.title}</h3><small class:list={{ todo: m.todo }}>{m.detail}</small></div>
+        <span class="mono">{m.stack}</span><span class="mono hide-sm">{m.field}</span><span class="mono hide-sm">{m.dates}</span>
+      </div>
+    ))}
+  </div>
+</div></section>
+
+<section id="build"><div class="wrap build">
+  <div class="sticky">
+    <h2>muscle-body-map</h2><div class="rule"></div>
+    <p>Open source. A body map of 28 muscle groups for React and React Native. Color each muscle by effort, hover to see the details.</p>
+    <div class="stats">
+      <div><span class="label">Muscle groups</span><b>28</b></div>
+      <div><span class="label">Bundle</span><b>~13 kB</b></div>
+      <div><span class="label">Dependencies</span><b>0</b></div>
+      <div><span class="label">Platforms</span><b>2</b></div>
+    </div>
+    <a class="btn" href="https://hawkbt.github.io/muscle-body-map/">Live demo</a><a class="btn" href="https://github.com/hawkbt/muscle-body-map">Source</a>
+  </div>
+  <div class="steps">
+    {buildSteps.map(s => <div class="step"><span class="label">{s.time}</span><h3>{s.title}</h3><p class:list={{ todo: s.todo }}>{s.text}</p></div>)}
+  </div>
+</div></section>
+
+<section style="background:#0e1013"><div class="wrap">
+  <h2>Inventory</h2><div class="rule"></div>
+  <div class="inv">
+    {inventory.map(i => <div class="slot">{i.name}{i.note && <small>{i.note}</small>}</div>)}
+  </div>
+  <p class="label" style="margin:22px 0 10px">Backpack</p>
+  <div class="inv backpack">{backpack.map(b => <div class="slot">{b}</div>)}</div>
+</div></section>
+
+<section id="offlane"><div class="wrap">
+  <h2>Side Quests</h2><div class="rule"></div>
+  <div class="quests">
+    {quests.map(q => <div class:list={['quest', { todo: q.todo }]}><span class="label">{q.genre}</span><h3>{q.name}</h3><p>{q.text}</p></div>)}
+  </div>
+
+  <div style="margin-top:120px">
+    <h2>Library</h2><div class="rule"></div>
+    <div class="shelf">
+      {books.map(b => <button type="button" class="book" style={`background:${b.color};height:${b.height}px`} data-note={b.note || `${b.title}: your one-line take goes here.`}>{b.title}</button>)}
+    </div>
+    <p class="note" id="note" aria-live="polite">Hover or tab to a book.</p>
+  </div>
+</div></section>
+
+<section id="queue" class="queue" style="background:radial-gradient(circle at 50% 120%, #2c3a1a, var(--bg) 60%)"><div class="wrap">
+  <h2>Queue Up</h2>
+  <p style="margin-top:12px;color:var(--muted)">Remote, US hours overlap. Usually reply within a day.</p>
+  <a class="btn" href="https://www.linkedin.com/in/jaseb-meza">LinkedIn</a><a class="btn" href="https://github.com/hawkbt">GitHub</a>
+</div></section>
+</main>
+
+<footer>Built with Astro. Not affiliated with Valve or Dota 2.</footer>
+
+<script>
+  const note = document.getElementById('note')!;
+  document.querySelectorAll<HTMLElement>('.book').forEach(b => {
+    const show = () => (note.textContent = b.dataset.note!);
+    b.addEventListener('mouseenter', show);
+    b.addEventListener('focus', show);
+  });
+</script>
+</body>
+</html>
