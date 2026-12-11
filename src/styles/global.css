@@ -92,11 +92,27 @@ h2 { font: 800 clamp(40px, 6vw, 72px)/1 var(--cond); text-transform: uppercase; 
 .quest { border: 1px solid var(--line); padding: 22px; background: var(--panel); }
 .quest h3 { font: 800 22px var(--cond); text-transform: uppercase; margin: 8px 0; }
 .quest p { color: var(--muted); font-size: 15px; }
-.shelf { display: flex; align-items: flex-end; gap: 6px; border-bottom: 8px solid #3a2f22; padding-top: 40px; min-height: 300px; }
-.book { border: 0; writing-mode: vertical-rl; transform: rotate(180deg); padding: 14px 10px; font: 600 15px var(--cond); letter-spacing: .12em; text-transform: uppercase; color: #f1e9d8;
-  transition: translate .25s ease; cursor: default; }
-.book:hover { translate: 0 -18px; }
-.note { margin-top: 22px; color: var(--muted); min-height: 1.6em; }
+.shelf { display: flex; align-items: flex-end; gap: 18px; border-bottom: 10px solid #3a2f22; padding-top: 40px; min-height: 320px; overflow-x: auto; }
+.saga { display: flex; align-items: flex-end; gap: 3px; }
+.book { border: 0; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+  width: 42px; padding: 14px 0 10px; color: #f1e9d8; background: hsl(var(--h) 38% var(--l));
+  box-shadow: inset 3px 0 0 #ffffff14, inset -4px 0 0 #00000040; transform-origin: bottom center;
+  translate: 0 0; rotate: 0deg;
+  transition: translate .45s cubic-bezier(.2, .9, .3, 1.2), rotate .45s cubic-bezier(.2, .9, .3, 1.2), opacity .4s ease, filter .2s ease; }
+.book span { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 13px var(--cond); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.book small { font: 600 11px var(--mono); color: #f1e9d8b0; }
+/* entrance: books drop onto the shelf one after another */
+.shelf:not(.in) .book { translate: 0 -40px; opacity: 0; }
+.shelf.in .book { transition-delay: calc(var(--i) * 45ms); }
+.shelf.in .book:is(:hover, :focus-visible, [aria-pressed="true"]) { transition-delay: 0ms; }
+@media (hover: hover) { .book:hover { translate: 0 -16px; rotate: -3deg; filter: brightness(1.15); } }
+.book:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; translate: 0 -16px; }
+.book[aria-pressed="true"] { translate: 0 -26px; filter: brightness(1.25); }
+.note { margin-top: 28px; max-width: 60ch; min-height: 110px; }
+.note h3 { font: 800 28px var(--cond); text-transform: uppercase; margin: 8px 0 4px; }
+.note p:last-child { color: var(--muted); }
+.note.swap { animation: swap .3s ease-out; }
+@keyframes swap { from { opacity: 0; translate: 0 6px; } }
 
 .queue { text-align: center; }
 .queue h2 { font-size: clamp(56px, 9vw, 120px); }
@@ -114,5 +130,6 @@ footer { text-align: center; padding: 40px; color: var(--muted); font-size: 13px
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
+  .shelf:not(.in) .book { translate: none; opacity: 1; }
   html { scroll-behavior: auto; }
 }
