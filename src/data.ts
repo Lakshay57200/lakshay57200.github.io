@@ -1,12 +1,5 @@
 // Everything you'll want to edit lives here. `todo: true` draws a dashed box until you fill it in.
 
-export const roles = [
-  { name: 'Frontend', value: 95 },
-  { name: 'Design systems', value: 85 },
-  { name: 'Mobile (RN)', value: 60 },
-  { name: 'Backend (Node)', value: 50 },
-];
-
 export const abilities = [
   { key: 'Q', kind: 'Passive', name: 'Design Systems', text: 'Components a whole org can build on without asking me first.' },
   { key: 'W', kind: 'Active', name: 'Data Dashboards', text: 'Turning messy numbers into screens people actually check.' },
@@ -30,11 +23,17 @@ export const buildSteps = [
   { time: '35:00 · GG', title: 'The result', text: 'Published on npm with live examples. About 13 kB, no dependencies, typed with TypeScript.' },
 ];
 
-export const inventory = [
-  { name: 'React', note: '8y' }, { name: 'TypeScript', note: 'core' }, { name: 'Next.js' },
-  { name: 'Node · Nest' }, { name: 'GraphQL' }, { name: 'Tailwind' },
+// D&D magic-item rarity: common · uncommon · rare · very rare · legendary.
+export type Rarity = 'common' | 'uncommon' | 'rare' | 'very rare' | 'legendary';
+export const inventory: { name: string; rarity: Rarity; note?: string }[] = [
+  { name: 'React', rarity: 'legendary', note: '8 years' }, { name: 'TypeScript', rarity: 'legendary', note: 'every day' },
+  { name: 'Next.js', rarity: 'very rare' }, { name: 'Node · Nest', rarity: 'rare' },
+  { name: 'GraphQL', rarity: 'rare' }, { name: 'Tailwind', rarity: 'uncommon' },
 ];
-export const backpack = ['Angular', 'Postgres', 'Jest', 'Docker', 'Figma', 'Astro'];
+export const backpack: { name: string; rarity: Rarity }[] = [
+  { name: 'React Native', rarity: 'rare' }, { name: 'Angular', rarity: 'uncommon' }, { name: 'Postgres', rarity: 'uncommon' },
+  { name: 'Jest', rarity: 'uncommon' }, { name: 'Figma', rarity: 'uncommon' }, { name: 'Docker', rarity: 'common' },
+];
 
 export const quests = [
   { genre: 'MOBA', name: 'Dota 2', text: 'Reading the team under pressure and knowing when not to fight.' },

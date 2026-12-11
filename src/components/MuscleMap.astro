@@ -1,0 +1,73 @@
+---
+// Renders muscle-body-map's own shapes at build time: no React on the page, just SVG + a few lines of JS.
+import { BODY_PARTS, BODY_OUTLINE, BODY_VIEWBOX, MUSCLE_LABELS, DEFAULT_COLORS, levelFromValue } from 'muscle-body-map';
+
+const exercises = {
+  'Bench press': { 'middle-chest': 95, 'upper-chest': 70, 'lower-chest': 60, triceps: 60, 'anterior-deltoid': 55 },
+  Squat: { quadriceps: 95, 'gluteus-maximus': 85, adductors: 60, hamstrings: 40, 'lower-back': 35, calves: 25 },
+  Deadlift: { hamstrings: 90, 'gluteus-maximus': 90, 'lower-back': 85, trapezius: 60, forearms: 55, quadriceps: 45, 'latissimus-dorsi': 40 },
+  'Pull-up': { 'latissimus-dorsi': 95, biceps: 75, rhomboids: 60, brachialis: 55, forearms: 50, 'posterior-deltoid': 45 },
+  Burpee: { quadriceps: 70, 'rectus-abdominis': 60, 'middle-chest': 60, 'gluteus-maximus': 55, triceps: 50, 'anterior-deltoid': 50, calves: 50, 'hip-flexors': 45 },
+} as Record<string, Record<string, number>>;
+const first = Object.keys(exercises)[0];
+const colorFor = (v?: number) => (v ? DEFAULT_COLORS[levelFromValue(v, DEFAULT_COLORS.length) - 1] : '');
+---
+<div class="mmap" data-exercises={JSON.stringify(exercises)} data-colors={JSON.stringify(DEFAULT_COLORS)}>
+  <div class="mmap-picker" role="group" aria-label="Pick an exercise">
+    {Object.keys(exercises).map(name => <button type="button" aria-pressed={String(name === first)} data-ex={name}>{name}</button>)}
+  </div>
+  <div class="mmap-bodies">
+    {(['front', 'back'] as const).map(side => (
+      <svg viewBox={BODY_VIEWBOX} aria-hidden="true" class="mmap-body">
+        {BODY_OUTLINE.map(d => <path d={d} class="mmap-outline" />)}
+        {BODY_PARTS[side].map(part => ['left', 'right'].flatMap(h => part.path[h as 'left' | 'right'].map(d => (
+          <path d={d} data-slug={part.slug} class="mmap-muscle" style={exercises[first][part.slug] ? `fill:${colorFor(exercises[first][part.slug])}` : undefined} />
+        ))))}
+      </svg>
+    ))}
+    <div class="mmap-tip" hidden></div>
+  </div>
+  <p class="mmap-readout" aria-live="polite">
+    {Object.entries(exercises[first]).map(([s, v]) => `${MUSCLE_LABELS[s as keyof typeof MUSCLE_LABELS]} ${v}%`).join(' · ')}
+  </p>
+  <script type="application/json" class="mmap-labels" set:html={JSON.stringify(MUSCLE_LABELS)} />
+</div>
+
+<script>
+  import { levelFromValue } from 'muscle-body-map';
+  document.querySelectorAll<HTMLElement>('.mmap').forEach(root => {
+    const exercises: Record<string, Record<string, number>> = JSON.parse(root.dataset.exercises!);
+    const colors: string[] = JSON.parse(root.dataset.colors!);
+    const labels: Record<string, string> = JSON.parse(root.querySelector('.mmap-labels')!.textContent!);
+    const muscles = [...root.querySelectorAll<SVGPathElement>('.mmap-muscle')];
+    const readout = root.querySelector('.mmap-readout')!;
+    const tip = root.querySelector<HTMLElement>('.mmap-tip')!;
+    let current = Object.keys(exercises)[0];
+
+    const show = (name: string) => {
+      current = name;
+      const ex = exercises[name];
+      muscles.forEach(p => {
+        const v = ex[p.dataset.slug!];
+        p.style.fill = v ? colors[levelFromValue(v, colors.length) - 1] : '';
+      });
+      readout.textContent = Object.entries(ex).map(([s, v]) => `${labels[s]} ${v}%`).join(' · ');
+      root.querySelectorAll('[data-ex]').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-ex') === name)));
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-ex]').forEach(b => b.addEventListener('click', () => show(b.dataset.ex!)));
+
+    // Mouse-only tooltip; the readout above carries the same data for everyone else.
+    const box = root.querySelector<HTMLElement>('.mmap-bodies')!;
+    muscles.forEach(p => {
+      p.addEventListener('pointerenter', () => {
+        const v = exercises[current][p.dataset.slug!];
+        tip.textContent = `${labels[p.dataset.slug!]} · ${v ? v + '%' : 'not worked'}`;
+        const r = p.getBoundingClientRect(), b = box.getBoundingClientRect();
+        tip.style.left = `${r.left - b.left + r.width / 2}px`;
+        tip.style.top = `${r.top - b.top}px`;
+        tip.hidden = false;
+      });
+      p.addEventListener('pointerleave', () => (tip.hidden = true));
+    });
+  });
+</script>

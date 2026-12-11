@@ -1,0 +1,25 @@
+---
+// The d20 mark + wordmark. The die is a button: roll it, a natural 20 is a crit.
+---
+<div class="brand">
+  <button type="button" class="d20-btn" aria-label="Roll the d20">
+    <svg class="d20" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M32 3 57.5 17.5v29L32 61 6.5 46.5v-29Z" class="d20-body" />
+      <path d="M32 16 46 41H18Z" class="d20-face" />
+      <path d="M32 3v13M32 16 6.5 17.5M32 16l25.5 1.5M18 41 6.5 17.5M18 41 6.5 46.5M18 41l14 20M46 41l11.5-23.5M46 41l11.5 5.5M46 41 32 61M32 16 46 41H18Z" class="d20-edges" />
+    </svg>
+  </button>
+  <a href="#top" class="wordmark">HAWKBT</a>
+  <span class="roll-result" aria-live="polite"></span>
+</div>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.d20-btn')!;
+  const out = document.querySelector<HTMLElement>('.roll-result')!;
+  btn.addEventListener('click', () => {
+    const n = 1 + Math.floor(Math.random() * 20);
+    btn.classList.remove('rolling'); void btn.offsetWidth; btn.classList.add('rolling');
+    out.textContent = n === 20 ? 'Natural 20. Critical hit.' : n === 1 ? 'Natural 1. Ouch.' : `Rolled ${n}`;
+    out.dataset.crit = n === 20 ? 'hit' : n === 1 ? 'miss' : '';
+  });
+</script>

@@ -1,111 +1,133 @@
 ---
 import '../styles/global.css';
-import { roles, abilities, matches, buildSteps, inventory, backpack, quests, shelf } from '../data';
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import Logo from '../components/Logo.astro';
+import MuscleMap from '../components/MuscleMap.astro';
+import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } from '../data';
 ---
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jaseb Meza · Frontend engineer</title>
-  <meta name="description" content="Software engineer in Buenos Aires. 8 years of React and TypeScript, remote for US teams.">
+  <title>Jaseb Meza · Senior Software Engineer</title>
+  <meta name="description" content="Senior software engineer in Buenos Aires. 8 years of React and TypeScript, remote for US teams.">
+  <meta name="theme-color" content="#0f0d16">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&family=Barlow:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 
 <nav><div class="wrap">
-  <b>HAWKBT</b>
-  <a href="#abilities">Abilities</a><a href="#matches">Match history</a><a href="#build">Featured build</a><a href="#offlane">Off-lane</a><a href="#queue">Queue up</a>
+  <Logo />
+  <div class="links">
+    <a href="#abilities">Abilities</a><a href="#matches">Match history</a><a href="#build">Featured build</a><a href="#loot">Loot</a><a href="#quests">Side quests</a>
+  </div>
+  <a class="nav-cta" href="#queue">Contact</a>
 </div></nav>
 
 <header class="hero">
   <div class="wrap hero-inner">
-    <div>
-      <div class="attr"><i></i><span class="label">Frontend · Carry</span></div>
+    <div class="hero-copy">
       <h1>Jaseb<br>Meza</h1>
-      <div class="tagline">Ships interfaces that hold up in the late game</div>
-      <p class="bio">Software engineer in Buenos Aires. <strong>8 years of React and TypeScript</strong>, mostly remote for US teams: design systems, data dashboards, patient portals, and right now <strong>a full rebrand of an ads platform</strong> for a big tech client.</p>
-      <div class="meta">
-        <div><div class="label">Complexity</div><div class="diamonds"><span class="on"></span><span class="on"></span><span></span></div></div>
-        <div><div class="label">Timezone</div><div class="mono" style="margin-top:6px">GMT-3 · US overlap</div></div>
-      </div>
+      <p class="tagline">Senior Software Engineer</p>
+      <p class="bio">Based in Buenos Aires. <strong>8 years of React and TypeScript</strong>, mostly remote for US teams: design systems, data dashboards, patient portals, and right now <strong>a full rebrand of an ads platform</strong> for a big tech client.</p>
+      <dl class="sheet">
+        <div><dt>Level</dt><dd>8 <span>years in</span></dd></div>
+        <div><dt>Class</dt><dd>Wizard <span>frontend</span></dd></div>
+        <div><dt>Timezone</dt><dd>GMT-3 <span>US overlap</span></dd></div>
+      </dl>
     </div>
-    <div>
-      <div class="portrait todo"><div><div class="label">Your portrait</div><p style="margin-top:8px;font-size:14px">a real photo, cut out,<br>dramatic side light</p></div></div>
-      <div class="roles" style="margin-top:28px">
-        {roles.map(r => <div class="role"><span class="label">{r.name}</span><div class="bar"><i style={`--v:${r.value}%`}></i></div></div>)}
-      </div>
+    <div class="portrait">
+      <svg class="runes" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="96" /><circle cx="100" cy="100" r="84" />
+        <path d="M100 16 172.7 142H27.3ZM100 184 27.3 58h145.4Z" />
+        <circle cx="100" cy="100" r="40" />
+        <path d="M100 4v12M100 184v12M4 100h12M184 100h12M32 32l8 8M160 160l8 8M32 168l8-8M160 40l8-8" />
+      </svg>
+      <Image src={portrait} alt="Illustrated portrait of Jaseb as a wizard, holding a spellbook with arcane light in his hand" width={460} height={460} loading="eager" />
     </div>
   </div>
 </header>
 
-<main>
-<section id="abilities"><div class="wrap">
-  <h2>Abilities</h2><div class="rule"></div>
-  <div class="abilities">
+<main id="main">
+<section id="abilities" class="abilities-sec"><div class="wrap">
+  <h2>Abilities</h2>
+  <ul class="abilities">
     {abilities.map(a => (
-      <div class:list={['ability', { ult: a.kind === 'Ultimate' }]}>
-        <span class="key">{a.key}</span><span class="label">{a.kind}</span><h3>{a.name}</h3><p>{a.text}</p>
-      </div>
+      <li class:list={['ability', { ult: a.kind === 'Ultimate' }]}>
+        <kbd>{a.key}</kbd>
+        <h3>{a.name}</h3>
+        <p><span class="kind">{a.kind}.</span> {a.text}</p>
+      </li>
     ))}
-  </div>
+  </ul>
 </div></section>
 
-<section id="matches" style="background:#0e1013"><div class="wrap">
-  <h2>Match History</h2><div class="rule"></div>
-  <div class="matches">
+<section id="matches" class="matches-sec"><div class="wrap">
+  <h2>Match History</h2>
+  <ol class="matches">
     {matches.map(m => (
-      <div class:list={['match', { live: m.result === 'LIVE' }]} style={m.result === 'FIRST BLOOD' ? '--rc:var(--muted)' : undefined}>
+      <li class:list={['match', m.result === 'LIVE' ? 'live' : m.result === 'FIRST BLOOD' ? 'first' : 'win']}>
         <span class="res">{m.result}</span>
-        <div><h3>{m.title}</h3><small class:list={{ todo: m.todo }}>{m.detail}</small></div>
-        <span class="mono">{m.stack}</span><span class="mono hide-sm">{m.field}</span><span class="mono hide-sm">{m.dates}</span>
-      </div>
+        <div class="match-main"><h3>{m.title}</h3><p>{m.detail}</p></div>
+        <p class="match-data"><span>{m.stack}</span><span>{m.field}</span><span>{m.dates}</span></p>
+      </li>
     ))}
-  </div>
+  </ol>
 </div></section>
 
-<section id="build"><div class="wrap build">
-  <div class="sticky">
-    <h2>muscle-body-map</h2><div class="rule"></div>
-    <p>Open source. A body map of 28 muscle groups for React and React Native. Color each muscle by effort, hover to see the details.</p>
-    <div class="stats">
-      <div><span class="label">Muscle groups</span><b>28</b></div>
-      <div><span class="label">Bundle</span><b>~13 kB</b></div>
-      <div><span class="label">Dependencies</span><b>0</b></div>
-      <div><span class="label">Platforms</span><b>2</b></div>
+<section id="build" class="build-sec"><div class="wrap">
+  <div class="build">
+    <div class="build-copy">
+      <h2>muscle-body-map</h2>
+      <p class="lede">My open-source package: a body map of 28 muscle groups for React and React Native. This one is the real thing, drawn from the package itself. Pick an exercise.</p>
+      <p class="spec">npm i muscle-body-map · ~13 kB · 0 dependencies · web + native</p>
+      <div class="build-links">
+        <a class="btn primary" href="https://hawkbt.github.io/muscle-body-map/">Live demo</a>
+        <a class="btn" href="https://github.com/hawkbt/muscle-body-map">Source</a>
+        <a class="btn" href="https://www.npmjs.com/package/muscle-body-map">npm</a>
+      </div>
     </div>
-    <a class="btn" href="https://hawkbt.github.io/muscle-body-map/">Live demo</a><a class="btn" href="https://github.com/hawkbt/muscle-body-map">Source</a>
+    <MuscleMap />
   </div>
-  <div class="steps">
-    {buildSteps.map(s => <div class="step"><span class="label">{s.time}</span><h3>{s.title}</h3><p class:list={{ todo: s.todo }}>{s.text}</p></div>)}
-  </div>
+  <ol class="steps">
+    {buildSteps.map(s => <li class="step"><h3><time>{s.time.split(' · ')[0]}</time> {s.title}</h3><p>{s.text}</p></li>)}
+  </ol>
 </div></section>
 
-<section style="background:#0e1013"><div class="wrap">
-  <h2>Inventory</h2><div class="rule"></div>
-  <div class="inv">
-    {inventory.map(i => <div class="slot">{i.name}{i.note && <small>{i.note}</small>}</div>)}
-  </div>
-  <p class="label" style="margin:22px 0 10px">Backpack</p>
-  <div class="inv backpack">{backpack.map(b => <div class="slot">{b}</div>)}</div>
+<section id="loot" class="loot-sec"><div class="wrap">
+  <h2>Loot</h2>
+  <p class="lede">My stack, ranked like D&amp;D magic items.</p>
+  <ul class="inv">
+    {inventory.map(i => <li class="slot" data-rarity={i.rarity}><strong>{i.name}</strong><span>{i.rarity}{i.note && ` · ${i.note}`}</span></li>)}
+  </ul>
+  <h3 class="sub">Backpack</h3>
+  <ul class="inv backpack">
+    {backpack.map(i => <li class="slot" data-rarity={i.rarity}><strong>{i.name}</strong><span>{i.rarity}</span></li>)}
+  </ul>
 </div></section>
 
-<section id="offlane"><div class="wrap">
-  <h2>Side Quests</h2><div class="rule"></div>
-  <div class="quests">
-    {quests.map(q => <div class:list={['quest', { todo: q.todo }]}><span class="label">{q.genre}</span><h3>{q.name}</h3><p>{q.text}</p></div>)}
-  </div>
+<section id="quests" class="quests-sec"><div class="wrap">
+  <h2>Side Quests</h2>
+  <ul class="quests">
+    {quests.map(q => <li class="quest"><h3>{q.name} <span>{q.genre}</span></h3><p>{q.text}</p></li>)}
+  </ul>
+</div></section>
 
-  <div style="margin-top:120px">
-    <h2>Library</h2><div class="rule"></div>
+<section id="library" class="library-sec"><div class="wrap">
+  <h2>Library</h2>
+  <div class="library">
     <div class="shelf" id="shelf">
       {shelf.map((set, si) => (
         <div class="saga" role="group" aria-label={`${set.saga}, ${set.author}`}>
           {set.books.map((b, bi) => (
             <button type="button" class="book" aria-pressed="false"
-              style={`--i:${si * 3 + bi};--h:${set.hue};--l:${20 + (bi % 3) * 4}%;height:${Math.max(230 + ((bi * 37 + si * 23) % 60), b.title.length * 8 + 70)}px`}
-              data-title={b.title} data-meta={set.books.length > 1 ? `${set.saga} · Book ${bi + 1} of ${set.books.length}` : set.author} data-note={b.note}>
+              style={`--i:${si * 3 + bi};--h:${set.hue};--l:${20 + (bi % 3) * 4}%;--bh:${Math.max(230 + ((bi * 37 + si * 23) % 60), b.title.length * 8 + 70)}px`}
+              data-title={b.title} data-meta={set.books.length > 1 ? `${set.saga} · book ${bi + 1} of ${set.books.length}` : set.author} data-note={b.note}>
               <span>{b.title}</span><small>{set.books.length > 1 ? bi + 1 : ''}</small>
             </button>
           ))}
@@ -113,21 +135,24 @@ import { roles, abilities, matches, buildSteps, inventory, backpack, quests, she
       ))}
     </div>
     <div class="note" id="note" aria-live="polite">
-      <p class="label" id="note-meta">Pick a book</p>
-      <h3 id="note-title">Hover, tap or tab to one</h3>
+      <h3 id="note-title">Pick a book</h3>
+      <p class="note-meta" id="note-meta">Hover, tap or tab to one.</p>
       <p id="note-text"></p>
     </div>
   </div>
 </div></section>
 
-<section id="queue" class="queue" style="background:radial-gradient(circle at 50% 120%, #2c3a1a, var(--bg) 60%)"><div class="wrap">
+<section id="queue" class="queue"><div class="wrap">
   <h2>Queue Up</h2>
-  <p style="margin-top:12px;color:var(--muted)">Remote, US hours overlap. Usually reply within a day.</p>
-  <a class="btn" href="https://www.linkedin.com/in/jaseb-meza">LinkedIn</a><a class="btn" href="https://github.com/hawkbt">GitHub</a>
+  <p>Looking for my next team. Remote, with US hours overlap. I usually reply within a day.</p>
+  <div class="build-links">
+    <a class="btn primary" href="https://www.linkedin.com/in/jaseb-meza">Message me on LinkedIn</a>
+    <a class="btn" href="https://github.com/hawkbt">GitHub</a>
+  </div>
 </div></section>
 </main>
 
-<footer>Built with Astro. Not affiliated with Valve or Dota 2.</footer>
+<footer>Built with Astro. Not affiliated with Valve, Dota 2 or Wizards of the Coast.</footer>
 
 <script>
   const shelfEl = document.getElementById('shelf')!;
