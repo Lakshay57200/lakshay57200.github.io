@@ -14,5 +14,8 @@
   "dependencies": {
     "astro": "^7.5.1",
     "muscle-body-map": "^0.1.2"
+  },
+  "devDependencies": {
+    "simple-icons": "^16.40.0"
   }
 }

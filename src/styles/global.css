@@ -77,19 +77,34 @@ section { padding: 128px 0; position: relative; }
   animation: turn linear both; animation-timeline: scroll(); animation-range: 0 120vh; }
 @keyframes turn { to { transform: rotate(120deg); } }
 
-/* ---------- abilities: an ability bar, not cards ---------- */
+/* ---------- abilities: Dota hero-page ability bar + detail panel ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .abilities-sec { background: radial-gradient(70% 60% at 50% 0%, #22306055, transparent 70%); }
-.abilities { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.ability { padding: 28px 24px 32px; border-right: 1px solid var(--line); }
-.ability:last-child { border-right: 0; }
-kbd { display: inline-grid; place-items: center; width: 44px; height: 44px; font: 600 18px var(--mono); color: var(--arcane);
-  border: 1px solid #86abff66; background: #86abff14; border-radius: 4px; }
-.ability h3 { font: 800 26px/1.05 var(--cond); text-transform: uppercase; margin: 20px 0 8px; }
-.ability p { color: var(--muted); font-size: 15px; }
-.kind { color: var(--text); font-weight: 600; }
-.ult { background: linear-gradient(180deg, #e0b96e14, transparent 70%); }
-.ult kbd { color: var(--gold); border-color: #e0b96e88; background: #e0b96e18; }
-.ult .kind { color: var(--gold); }
+.ability-bar { display: flex; gap: 14px; align-items: flex-end; }
+.ab-tile { background: none; border: 0; padding: 0; cursor: pointer; display: grid; justify-items: center; gap: 8px; color: var(--muted); }
+.ab-art { --s: 84px; width: var(--s); height: var(--s); display: grid; place-items: center; border-radius: 4px;
+  background: hsl(var(--h) 42% 20%);
+  border: 1px solid hsl(var(--h) 45% 42%); box-shadow: inset 0 0 0 1px #0007, inset 0 14px 18px -10px hsl(var(--h) 60% 55% / .35), 0 10px 20px -12px #000;
+  transition: translate .35s var(--ease-out), border-color .2s, filter .2s; }
+.ab-art .glyph { width: 58%; height: 58%; fill: none; stroke: hsl(var(--h) 85% 88%); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.innate .ab-art { --s: 60px; }
+.ab-key { font: 600 13px var(--mono); padding: 1px 8px; border: 1px solid var(--line); border-radius: 3px; min-width: 28px; text-align: center; }
+.innate .ab-key { font-size: 11px; }
+.ab-tile:hover .ab-art { filter: brightness(1.15); translate: 0 -3px; }
+.ab-tile[aria-selected="true"] .ab-art { border-color: var(--gold); translate: 0 -6px; }
+.ab-tile[aria-selected="true"] .ab-key { color: var(--night); background: var(--gold); border-color: var(--gold); }
+.ab-tile:not([aria-selected="true"]) .ab-art { filter: saturate(.55) brightness(.85); }
+.ab-tile:not([aria-selected="true"]):hover .ab-art { filter: saturate(.85) brightness(1); }
+.ab-panel { display: grid; grid-template-columns: auto 1fr; gap: 28px; margin-top: 32px; padding: 28px; max-width: 860px;
+  border: 1px solid hsl(var(--h) 35% 32%); background: #15121f; animation: swap .35s var(--ease-out); }
+.ab-panel[hidden] { display: none; }
+.ab-art.big { --s: 112px; }
+.ab-panel h3 { font: 800 34px/1 var(--cond); text-transform: uppercase; }
+.ab-kind { font: 500 13px var(--mono); color: hsl(var(--h) 70% 78%); margin: 8px 0 14px; }
+.ab-text { max-width: 64ch; }
+.ab-stats { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
+.ab-stats div { display: contents; }
+.ab-stats dt { font: 600 13px var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
 
 /* ---------- match history: Radiant light left, Dire light right ---------- */
 .matches-sec { background:
@@ -142,17 +157,33 @@ kbd { display: inline-grid; place-items: center; width: 44px; height: 44px; font
 
 /* ---------- loot: rarity is the colour, and always also the word ---------- */
 .loot-sec { background: radial-gradient(60% 60% at 50% 100%, #5a3d1a33, transparent 70%), #0d0b13; }
-.inv { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-.slot { --r: var(--common); border: 1px solid color-mix(in srgb, var(--r) 45%, transparent); background: linear-gradient(170deg, color-mix(in srgb, var(--r) 14%, var(--panel)), var(--panel) 70%); padding: 18px 16px; min-height: 96px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-.slot strong { font: 800 21px/1.1 var(--cond); text-transform: uppercase; letter-spacing: .03em; }
-.slot span { font: 500 12.5px var(--mono); color: var(--r); text-transform: capitalize; }
-.slot[data-rarity="uncommon"] { --r: var(--uncommon); }
-.slot[data-rarity="rare"] { --r: var(--rare); }
-.slot[data-rarity="very rare"] { --r: var(--very-rare); }
-.slot[data-rarity="legendary"] { --r: var(--legendary); }
-.sub { font: 600 15px var(--cond); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 36px 0 12px; }
-.backpack .slot { min-height: 72px; padding: 14px; }
-.backpack .slot strong { font-size: 17px; }
+.loot { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
+.sub { font: 600 15px var(--cond); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 32px 0 12px; }
+.bags .sub:first-child { margin-top: 0; }
+.inv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.backpack { grid-template-columns: repeat(4, 1fr); }
+[data-rarity] { --r: var(--common); }
+[data-rarity="uncommon"] { --r: var(--uncommon); }
+[data-rarity="rare"] { --r: var(--rare); }
+[data-rarity="very rare"] { --r: var(--very-rare); }
+[data-rarity="legendary"] { --r: var(--legendary); }
+.slot { cursor: pointer; color: var(--text); font: 600 15px var(--cond); letter-spacing: .06em; text-transform: uppercase;
+  border: 1px solid color-mix(in srgb, var(--r) 40%, transparent); border-radius: 4px;
+  background: radial-gradient(90% 80% at 50% 0%, color-mix(in srgb, var(--r) 22%, var(--panel)), var(--panel) 75%);
+  padding: 18px 10px 12px; display: grid; justify-items: center; gap: 10px; transition: border-color .2s, translate .3s var(--ease-out), filter .2s; }
+.slot .tech { width: 40px; height: 40px; fill: var(--r); }
+.backpack .slot { padding: 12px 8px 10px; font-size: 13px; gap: 8px; }
+.backpack .slot .tech { width: 28px; height: 28px; }
+.slot:hover { translate: 0 -2px; filter: brightness(1.15); }
+.slot[aria-selected="true"] { border-color: var(--r); box-shadow: inset 0 0 0 1px var(--r); }
+.item-card-wrap { position: sticky; top: 96px; }
+.item-card { border: 1px solid color-mix(in srgb, var(--r) 55%, transparent); background: linear-gradient(170deg, color-mix(in srgb, var(--r) 16%, #14111e), #14111e 65%);
+  padding: 28px; animation: swap .3s var(--ease-out); }
+.item-card[hidden] { display: none; }
+.item-head { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.item-head .tech { width: 56px; height: 56px; fill: var(--r); flex: none; }
+.item-head h3 { font: 800 32px/1 var(--cond); text-transform: uppercase; }
+.item-rarity { font: 500 13px var(--mono); color: var(--r); text-transform: capitalize; margin-top: 6px; }
 
 /* ---------- side quests: a quest log, not cards ---------- */
 .quests { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 56px; }
@@ -198,16 +229,14 @@ footer { text-align: center; padding: 36px; color: var(--muted); font-size: 13px
   .roll-result { display: none; }
   .hero-inner, .build, .library { grid-template-columns: 1fr; }
   .portrait { max-width: 340px; order: -1; }
-  .abilities { grid-template-columns: 1fr 1fr; }
-  .ability:nth-child(2) { border-right: 0; }
-  .ability:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .loot { grid-template-columns: 1fr; }
+  .item-card-wrap { position: static; }
   .match { grid-template-columns: 1fr; gap: 10px; }
   .res { justify-self: start; }
   .match-data { text-align: left; display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .steps { grid-template-columns: 1fr; }
   .step, .step + .step { padding: 20px 0; border-left: 0; }
   .step + .step { border-top: 1px solid var(--line); }
-  .inv { grid-template-columns: repeat(3, 1fr); }
   .quests { grid-template-columns: 1fr; }
   section { padding: 88px 0; }
 }
@@ -215,9 +244,16 @@ footer { text-align: center; padding: 36px; color: var(--muted); font-size: 13px
   .wrap { width: calc(100% - 32px); }
   .sheet div { padding: 10px 14px; }
   .sheet dd { font-size: 22px; }
-  .abilities { grid-template-columns: 1fr; }
-  .ability { border-right: 0; border-bottom: 1px solid var(--line); }
-  .inv { grid-template-columns: repeat(2, 1fr); }
+  .ability-bar { gap: 8px; }
+  .ab-art { --s: 58px; }
+  .innate .ab-art { --s: 46px; }
+  .ab-panel { grid-template-columns: auto 1fr; gap: 16px; padding: 22px; }
+  .ab-panel > div { display: contents; }
+  .ab-panel h3 { align-self: center; font-size: 28px; }
+  .ab-panel .ab-kind, .ab-panel .ab-text, .ab-panel .ab-stats { grid-column: 1 / -1; }
+  .ab-panel .ab-kind { margin: 0; }
+  .ab-art.big { --s: 56px; }
+  .backpack { grid-template-columns: repeat(3, 1fr); }
   .book { width: 34px; }
   .book span { font-size: 12px; }
 }

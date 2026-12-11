@@ -1,0 +1,13 @@
+---
+// Hand-drawn ability glyphs: one 48px grid, one stroke weight.
+interface Props { name: string }
+const { name } = Astro.props;
+const glyphs: Record<string, string> = {
+  globe: 'M24 6a18 18 0 1 0 0 36a18 18 0 1 0 0-36ZM24 6c-9 5-9 31 0 36M24 6c9 5 9 31 0 36M6 24h36M9 15h30M9 33h30',
+  layers: 'M24 8 40 16 24 24 8 16ZM8 24l16 8 16-8M8 32l16 8 16-8',
+  chart: 'M8 40h32M13 40V30M21 40V20M29 40V26M37 40V14M10 24l9-8 8 5 12-11',
+  server: 'M9 8h30v9H9ZM9 20h30v9H9ZM9 32h30v9H9ZM14 12.5h.01M14 24.5h.01M14 36.5h.01M30 12.5h5M30 24.5h5M30 36.5h5',
+  rune: 'M24 6a18 18 0 1 0 0 36a18 18 0 1 0 0-36ZM24 9.5 36.6 31.3H11.4ZM24 38.5 11.4 16.7h25.2ZM24 20a4 4 0 1 0 0 8a4 4 0 1 0 0-8Z',
+};
+---
+<svg viewBox="0 0 48 48" aria-hidden="true" class="glyph"><path d={glyphs[name]} /></svg>

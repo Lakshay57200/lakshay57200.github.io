@@ -4,14 +4,16 @@ import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import Logo from '../components/Logo.astro';
 import MuscleMap from '../components/MuscleMap.astro';
+import AbilityIcon from '../components/AbilityIcon.astro';
+import TechIcon from '../components/TechIcon.astro';
 import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } from '../data';
 ---
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jaseb Meza · Senior Software Engineer</title>
-  <meta name="description" content="Senior software engineer in Buenos Aires. 8 years of React and TypeScript, remote for US teams.">
+  <title>Jaseb Meza · Senior Full-Stack Engineer</title>
+  <meta name="description" content="Senior full-stack engineer in Buenos Aires. 8 years of TypeScript: React on the front, NestJS, GraphQL and SQL behind it. Remote for US teams.">
   <meta name="theme-color" content="#0f0d16">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,11 +35,11 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <h1>Jaseb<br>Meza</h1>
-      <p class="tagline">Senior Software Engineer</p>
-      <p class="bio">Based in Buenos Aires. <strong>8 years of React and TypeScript</strong>, mostly remote for US teams: design systems, data dashboards, patient portals, and right now <strong>a full rebrand of an ads platform</strong> for a big tech client.</p>
+      <p class="tagline">Senior Full-Stack Engineer</p>
+      <p class="bio">Based in Buenos Aires. <strong>8 years of TypeScript across the stack</strong>: React on the front, NestJS, GraphQL and SQL behind it. Mostly remote for US teams: design systems, data dashboards, healthcare apps, and right now <strong>a full rebrand of an ads platform</strong> for a big tech client.</p>
       <dl class="sheet">
         <div><dt>Level</dt><dd>8 <span>years in</span></dd></div>
-        <div><dt>Class</dt><dd>Wizard <span>frontend</span></dd></div>
+        <div><dt>Class</dt><dd>Wizard <span>full-stack</span></dd></div>
         <div><dt>Timezone</dt><dd>GMT-3 <span>US overlap</span></dd></div>
       </dl>
     </div>
@@ -56,15 +58,32 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
 <main id="main">
 <section id="abilities" class="abilities-sec"><div class="wrap">
   <h2>Abilities</h2>
-  <ul class="abilities">
-    {abilities.map(a => (
-      <li class:list={['ability', { ult: a.kind === 'Ultimate' }]}>
-        <kbd>{a.key}</kbd>
-        <h3>{a.name}</h3>
-        <p><span class="kind">{a.kind}.</span> {a.text}</p>
-      </li>
+  <div class="tabs" data-tabs>
+    <div class="ability-bar" role="tablist" aria-label="Abilities">
+      {abilities.map((a, i) => (
+        <button type="button" role="tab" id={`ab-tab-${i}`} aria-controls={`ab-${i}`} aria-selected={String(i === 1)} tabindex={i === 1 ? 0 : -1}
+          class:list={['ab-tile', { innate: a.kind === 'Innate', ult: a.kind === 'Ultimate' }]} style={`--h:${[265, 225, 190, 150, 40][i]}`}>
+          <span class="ab-art"><AbilityIcon name={a.icon} /></span>
+          <span class="ab-key">{a.key}</span>
+          <span class="sr-only">{a.name}</span>
+        </button>
+      ))}
+    </div>
+    {abilities.map((a, i) => (
+      <div role="tabpanel" id={`ab-${i}`} aria-labelledby={`ab-tab-${i}`} class="ab-panel" hidden={i !== 1} style={`--h:${[265, 225, 190, 150, 40][i]}`}>
+        <span class="ab-art big"><AbilityIcon name={a.icon} /></span>
+        <div>
+          <h3>{a.name}</h3>
+          <p class="ab-kind">{a.kind}{a.key.length === 1 && ` · ${a.key}`}</p>
+          <p class="ab-text">{a.text}</p>
+          <dl class="ab-stats">
+            <div><dt>Played at</dt><dd>{a.played}</dd></div>
+            <div><dt>Stack</dt><dd>{a.stack}</dd></div>
+          </dl>
+        </div>
+      </div>
     ))}
-  </ul>
+  </div>
 </div></section>
 
 <section id="matches" class="matches-sec"><div class="wrap">
@@ -101,14 +120,35 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
 
 <section id="loot" class="loot-sec"><div class="wrap">
   <h2>Loot</h2>
-  <p class="lede">My stack, ranked like D&amp;D magic items.</p>
-  <ul class="inv">
-    {inventory.map(i => <li class="slot" data-rarity={i.rarity}><strong>{i.name}</strong><span>{i.rarity}{i.note && ` · ${i.note}`}</span></li>)}
-  </ul>
-  <h3 class="sub">Backpack</h3>
-  <ul class="inv backpack">
-    {backpack.map(i => <li class="slot" data-rarity={i.rarity}><strong>{i.name}</strong><span>{i.rarity}</span></li>)}
-  </ul>
+  <p class="lede">My stack, ranked like D&amp;D magic items. Pick one to read it.</p>
+  <div class="loot tabs" data-tabs>
+    <div class="bags">
+      <h3 class="sub">Inventory</h3>
+      <div class="inv" role="tablist" aria-label="Inventory">
+        {inventory.map((it, i) => (
+          <button type="button" role="tab" id={`it-tab-${i}`} aria-controls={`it-${i}`} aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1} class="slot" data-rarity={it.rarity}>
+            <TechIcon name={it.icon} /><span>{it.name}</span>
+          </button>
+        ))}
+      </div>
+      <h3 class="sub">Backpack</h3>
+      <div class="inv backpack" role="tablist" aria-label="Backpack">
+        {backpack.map((it, j) => { const i = inventory.length + j; return (
+          <button type="button" role="tab" id={`it-tab-${i}`} aria-controls={`it-${i}`} aria-selected="false" tabindex="-1" class="slot" data-rarity={it.rarity}>
+            <TechIcon name={it.icon} /><span>{it.name}</span>
+          </button>
+        ); })}
+      </div>
+    </div>
+    <div class="item-card-wrap">
+      {[...inventory, ...backpack].map((it, i) => (
+        <div role="tabpanel" id={`it-${i}`} aria-labelledby={`it-tab-${i}`} class="item-card" data-rarity={it.rarity} hidden={i !== 0}>
+          <div class="item-head"><TechIcon name={it.icon} /><div><h3>{it.name}</h3><p class="item-rarity">{it.rarity} item</p></div></div>
+          <p>{it.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
 </div></section>
 
 <section id="quests" class="quests-sec"><div class="wrap">
@@ -155,6 +195,26 @@ import { abilities, matches, buildSteps, inventory, backpack, quests, shelf } fr
 <footer>Built with Astro. Not affiliated with Valve, Dota 2 or Wizards of the Coast.</footer>
 
 <script>
+  // Tabs for abilities and loot: click or arrow keys pick one, its panel shows.
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach(root => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (t: HTMLButtonElement, focus = false) => {
+      tabs.forEach(o => {
+        const on = o === t;
+        o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1;
+        root.querySelector<HTMLElement>('#' + o.getAttribute('aria-controls'))!.hidden = !on;
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true); }
+      });
+    });
+  });
+
   const shelfEl = document.getElementById('shelf')!;
   const card = document.getElementById('note')!;
   const [meta, title, text] = ['note-meta', 'note-title', 'note-text'].map(id => document.getElementById(id)!);

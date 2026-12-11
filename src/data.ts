@@ -1,10 +1,22 @@
-// Everything you'll want to edit lives here. `todo: true` draws a dashed box until you fill it in.
+// Everything you'll want to edit lives here.
 
+// Dota-style: an innate plus Q/W/E/R. icon names map to the drawings in AbilityIcon.astro.
 export const abilities = [
-  { key: 'Q', kind: 'Passive', name: 'Design Systems', text: 'Components a whole org can build on without asking me first.' },
-  { key: 'W', kind: 'Active', name: 'Data Dashboards', text: 'Turning messy numbers into screens people actually check.' },
-  { key: 'E', kind: 'Active', name: 'Patient Portals', text: 'Healthcare UI where a confusing button is not an option.' },
-  { key: 'R', kind: 'Ultimate', name: 'Full Rebrand', text: 'Re-skinning a live ads platform without breaking it mid-match.' },
+  { key: 'Innate', kind: 'Innate', icon: 'globe', name: 'Remote Native',
+    text: 'Remote for US companies since 2018, from Buenos Aires, with 4+ hours of overlap with US time zones.',
+    played: 'Every team since 2018', stack: 'Async docs · Jira · Linear' },
+  { key: 'Q', kind: 'Passive', icon: 'layers', name: 'Design Systems',
+    text: "Kept SUBSCRIBE's fully custom component library running: navbar, sidebar, side panels, menus, buttons, typography, tooltips. Set the React and TypeScript conventions the team followed.",
+    played: 'SUBSCRIBE · Grid Dynamics', stack: 'React · TypeScript · Figma' },
+  { key: 'W', kind: 'Active', icon: 'chart', name: 'Data Dashboards',
+    text: "Built Settletop's security dashboards: each scanned repository gets 4 sections and about 10 tabs of charts on vulnerabilities, builds and packages. Rebuilt SUBSCRIBE's main data table.",
+    played: 'White Prompt · SUBSCRIBE', stack: 'React · GraphQL · charts' },
+  { key: 'E', kind: 'Active', icon: 'server', name: 'Full-Stack Builds',
+    text: 'Wrote the NestJS, GraphQL and SQL backend behind those dashboards, and built 4 pharmacy apps from scratch with patient and prescription data: a storefront, a provider system, a patient portal and internal CRMs.',
+    played: 'White Prompt', stack: 'NestJS · GraphQL · PostgreSQL · React' },
+  { key: 'R', kind: 'Ultimate', icon: 'rune', name: 'Full Rebrand',
+    text: "Rebuilding a big tech client's ads platform: campaign creation, ad groups and the creative library. I own each flow from the views to the API integration and error handling. Also built the docs app their whole engineering org uses.",
+    played: 'Grid Dynamics', stack: 'React · TypeScript · Docusaurus · Python' },
 ];
 
 // result: 'LIVE' | 'WIN' | 'FIRST BLOOD'. Newest first.
@@ -24,15 +36,29 @@ export const buildSteps = [
 ];
 
 // D&D magic-item rarity: common · uncommon · rare · very rare · legendary.
+// icon is a Simple Icons export name (simple-icons package).
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'very rare' | 'legendary';
-export const inventory: { name: string; rarity: Rarity; note?: string }[] = [
-  { name: 'React', rarity: 'legendary', note: '8 years' }, { name: 'TypeScript', rarity: 'legendary', note: 'every day' },
-  { name: 'Next.js', rarity: 'very rare' }, { name: 'Node · Nest', rarity: 'rare' },
-  { name: 'GraphQL', rarity: 'rare' }, { name: 'Tailwind', rarity: 'uncommon' },
+export type Item = { name: string; icon: string; rarity: Rarity; text: string };
+export const inventory: Item[] = [
+  { name: 'React', icon: 'siReact', rarity: 'legendary', text: '8 years, every job since 2017: design systems, dashboards, patient portals, and now an ads platform.' },
+  { name: 'TypeScript', icon: 'siTypescript', rarity: 'legendary', text: 'Front and back. Set the React and TypeScript conventions the team followed at SUBSCRIBE.' },
+  { name: 'Node.js', icon: 'siNodedotjs', rarity: 'very rare', text: 'The runtime under my backends and tooling, since my first job.' },
+  { name: 'Next.js', icon: 'siNextdotjs', rarity: 'very rare', text: 'My pick when a React app needs routing and server rendering.' },
+  { name: 'NestJS', icon: 'siNestjs', rarity: 'rare', text: "Part of Settletop's backend: the API behind the security dashboards." },
+  { name: 'GraphQL', icon: 'siGraphql', rarity: 'rare', text: "The layer between Settletop's NestJS backend and its charts." },
 ];
-export const backpack: { name: string; rarity: Rarity }[] = [
-  { name: 'React Native', rarity: 'rare' }, { name: 'Angular', rarity: 'uncommon' }, { name: 'Postgres', rarity: 'uncommon' },
-  { name: 'Jest', rarity: 'uncommon' }, { name: 'Figma', rarity: 'uncommon' }, { name: 'Docker', rarity: 'common' },
+export const backpack: Item[] = [
+  { name: 'React Native', icon: 'siReact', rarity: 'rare', text: 'muscle-body-map runs on it, with the same API as the web version.' },
+  { name: 'PostgreSQL', icon: 'siPostgresql', rarity: 'uncommon', text: 'The SQL behind the dashboards. Working knowledge, not my main spell.' },
+  { name: 'Redux', icon: 'siRedux', rarity: 'uncommon', text: 'State management on the bigger React apps.' },
+  { name: 'Tailwind', icon: 'siTailwindcss', rarity: 'uncommon', text: 'Styling on newer projects.' },
+  { name: 'Angular', icon: 'siAngular', rarity: 'uncommon', text: 'Comfortable when a codebase is already in it.' },
+  { name: 'Jest', icon: 'siJest', rarity: 'uncommon', text: 'Unit tests, with React Testing Library.' },
+  { name: 'Figma', icon: 'siFigma', rarity: 'uncommon', text: 'Where design systems start. I work straight from the specs.' },
+  { name: 'Cypress', icon: 'siCypress', rarity: 'common', text: 'End-to-end tests.' },
+  { name: 'Docker', icon: 'siDocker', rarity: 'common', text: 'Packaging and deploys. The docs app ships Docker images through scripts.' },
+  { name: 'Python', icon: 'siPython', rarity: 'common', text: 'Basic. Scripts for Docker image deploys and automated tests on the docs app.' },
+  { name: 'Docusaurus', icon: 'siDocusaurus', rarity: 'common', text: "The base of the docs app a big tech client's whole engineering org uses, with custom plugins." },
 ];
 
 export const quests = [

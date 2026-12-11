@@ -1,0 +1,7 @@
+---
+// A Simple Icons logo, drawn in currentColor so rarity sets its colour. Rendered at build time only.
+import * as icons from 'simple-icons';
+interface Props { name: string }
+const icon = (icons as unknown as Record<string, { path: string }>)[Astro.props.name];
+---
+<svg viewBox="0 0 24 24" aria-hidden="true" class="tech"><path d={icon.path} /></svg>
